@@ -84,6 +84,9 @@ a { color: inherit; }
 .band p { font-size: .95rem; margin: 0 auto; max-width: 52rem; }
 .band-orange { background: var(--orange); }
 .band-sky { background: var(--sky); padding: 3.5rem 4vw; }
+.band-cream { background: var(--cream); padding: 3.5rem 4vw; }
+.band-cream h4 { margin-bottom: 1rem; }
+.band-cream p { font-size: 1.05rem; line-height: 1.6; }
 
 /* Contact dialog */
 .contact-dialog {

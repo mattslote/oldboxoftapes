@@ -9,7 +9,7 @@ const json = (body, status = 200) =>
 
 const clean = (v, max = 2000) => String(v ?? '').trim().slice(0, max);
 
-const MEDIA_OPTIONS = ['Tape', 'Film', 'Photo', 'DVD', 'CD', 'Something else'];
+const MEDIA_OPTIONS = ['Videotape', 'Film', 'Slides', 'Negatives', 'Photos', 'Audio cassette', 'DVD', 'CD', 'Something else'];
 
 async function handleContact(request, env) {
   let data;

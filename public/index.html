@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta name="description" content="Old Box of Tapes digitizes your old videotapes, film, photos, DVDs and CDs in the highest quality, so you can finally enjoy those memories again.">
+  <meta name="description" content="Old Box of Tapes digitizes your old videotapes, film, slides, negatives, photos, audio cassettes, DVDs and CDs in the highest quality, so you can finally enjoy those memories again.">
   <link rel="canonical" href="https://oldboxoftapes.com/">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="theme-color" content="#f07c10">
@@ -16,7 +16,7 @@
   <meta property="og:site_name" content="Old Box of Tapes">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Old Box of Tapes | Video Tape, Film &amp; Photo Digitizing">
-  <meta property="og:description" content="Old Box of Tapes digitizes your old videotapes, film, photos, DVDs and CDs in the highest quality, so you can finally enjoy those memories again.">
+  <meta property="og:description" content="Old Box of Tapes digitizes your old videotapes, film, slides, negatives, photos, audio cassettes, DVDs and CDs in the highest quality, so you can finally enjoy those memories again.">
   <meta property="og:url" content="https://oldboxoftapes.com/">
   <meta property="og:image" content="https://oldboxoftapes.com/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
   <meta property="og:image:alt" content="A stack of old VHS videotapes against an orange background">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Old Box of Tapes | Video Tape, Film &amp; Photo Digitizing">
-  <meta name="twitter:description" content="Old Box of Tapes digitizes your old videotapes, film, photos, DVDs and CDs in the highest quality, so you can finally enjoy those memories again.">
+  <meta name="twitter:description" content="Old Box of Tapes digitizes your old videotapes, film, slides, negatives, photos, audio cassettes, DVDs and CDs in the highest quality, so you can finally enjoy those memories again.">
   <meta name="twitter:image" content="https://oldboxoftapes.com/og-image.jpg">
   <link rel="preload" as="image" href="/img/hero.webp" fetchpriority="high">
   <script type="application/ld+json">
@@ -45,14 +45,14 @@
         "url": "https://oldboxoftapes.com/",
         "logo": "https://oldboxoftapes.com/img/logo.png",
         "image": "https://oldboxoftapes.com/og-image.jpg",
-        "description": "Old Box of Tapes digitizes your old videotapes, film, photos, DVDs and CDs in the highest quality, so you can finally enjoy those memories again.",
+        "description": "Old Box of Tapes digitizes your old videotapes, film, slides, negatives, photos, audio cassettes, DVDs and CDs in the highest quality, so you can finally enjoy those memories again.",
         "parentOrganization": { "@type": "Organization", "name": "12 Acre Films", "url": "https://www.12acrefilms.com/" }
       },
       {
         "@type": "Service",
         "name": "Video tape, film and photo digitizing",
         "serviceType": "Media digitization",
-        "description": "Digitizing of old videotapes, film, photos, DVDs and CDs.",
+        "description": "Digitizing of old videotapes, film, slides, negatives, photos, audio cassettes, DVDs and CDs.",
         "provider": { "@id": "https://oldboxoftapes.com/#org" }
       }
     ]
@@ -98,6 +98,13 @@
     </div>
   </section>
 
+  <section class="band band-cream">
+    <div class="wrap">
+      <h4>What we digitize</h4>
+      <p>Videotape (VHS, Hi8 and MiniDV), 8mm and 16mm film, slides, negatives, medium format film, printed photos, audio cassettes, and DVDs and CDs. Got something that isn&rsquo;t on the list? Just ask.</p>
+    </div>
+  </section>
+
   <footer class="site-footer">
     <ul><li><a href="#contact" data-open-contact>Get in Touch</a></li></ul>
     <p class="copy">© Old Box of Tapes</p>
@@ -106,16 +113,19 @@
   <dialog id="contact" class="contact-dialog" aria-labelledby="contact-title">
     <button class="dialog-close" type="button" aria-label="Close" data-close-contact>&times;</button>
     <h2 id="contact-title">Get the ball rolling.</h2>
-    <p>We typically get back within a day. Or call <a href="tel:+15093090605">509.309.0605</a>.</p>
+    <p>We reply by the next business day. Or call <a href="tel:+15093090605">509.309.0605</a>.</p>
 
     <form id="contact-form" novalidate>
       <label>Name <input type="text" name="name" required autocomplete="name"></label>
       <label>Email <input type="email" name="email" required autocomplete="email"></label>
       <fieldset class="media-choices">
         <legend>What would you like digitized?</legend>
-        <label class="check"><input type="checkbox" name="media" value="Tape"> Tape</label>
+        <label class="check"><input type="checkbox" name="media" value="Videotape"> Videotape</label>
         <label class="check"><input type="checkbox" name="media" value="Film"> Film</label>
-        <label class="check"><input type="checkbox" name="media" value="Photo"> Photo</label>
+        <label class="check"><input type="checkbox" name="media" value="Slides"> Slides</label>
+        <label class="check"><input type="checkbox" name="media" value="Negatives"> Negatives</label>
+        <label class="check"><input type="checkbox" name="media" value="Photos"> Photos</label>
+        <label class="check"><input type="checkbox" name="media" value="Audio cassette"> Audio cassette</label>
         <label class="check"><input type="checkbox" name="media" value="DVD"> DVD</label>
         <label class="check"><input type="checkbox" name="media" value="CD"> CD</label>
         <label class="check"><input type="checkbox" name="media" value="Something else"> Something else</label>
@@ -182,7 +192,7 @@
             if (window.gtag) gtag('event', 'generate_lead');
             form.reset();
             status.className = 'form-status ok';
-            status.textContent = 'Thanks! Your message is on its way. We’ll get back to you within a day.';
+            status.textContent = 'Thanks! Your message is on its way. We’ll get back to you by the next business day.';
           });
         }).catch(function (err) {
           status.className = 'form-status err';
