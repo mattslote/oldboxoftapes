@@ -234,7 +234,7 @@ form label.check:has(input:checked) { border-color: var(--slate); background: #e
 .examples figure:not(.wide) img { aspect-ratio: 1 / 1; object-fit: contain; }
 .examples figcaption { margin-top: .5rem; font-size: .9rem; }
 .examples .examples-text { grid-column: 1 / -1; margin: 0 0 1.25rem; max-width: none; font-size: 1rem; }
-.examples .wide { grid-column: 1 / -1; }
+.examples .wide { grid-column: 1 / -1; width: calc(50% - .75rem); }
 
 .band h4 + .notes { margin-top: 1.25rem; }
 .notes { max-width: 44rem; margin: 0 auto; padding-left: 1.25rem; text-align: left; line-height: 1.6; }
@@ -248,4 +248,5 @@ form label.check:has(input:checked) { border-color: var(--slate); background: #e
   .est-summary { position: static; }
   .est-card { padding: 1.5rem 1.25rem; }
   .examples { grid-template-columns: 1fr; }
+  .examples .wide { width: auto; }
 }
