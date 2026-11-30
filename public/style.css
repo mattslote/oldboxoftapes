@@ -270,6 +270,7 @@ form label.check:has(input:checked) { border-color: var(--slate); background: #e
 .est-lines li.empty { display: block; color: #666; border: 0; }
 .est-total { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--serif); font-size: 1.25rem; margin: 1rem 0 .25rem; }
 .est-total strong { font-size: 2rem; }
+.est-turn { margin: .25rem 0 .5rem; font-weight: 600; }
 .est-note { margin: 0; font-size: .8rem; color: #555; }
 .est-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
 .pill-fill, .pill-line { min-width: 0; padding: .9rem 1.5rem; font-size: .95rem; color: var(--slate); border-color: var(--slate); }

@@ -69,7 +69,7 @@
           <tr class="group"><th colspan="2" scope="colgroup">Tapes &amp; discs</th></tr>
           <tr><th scope="row">VHS tape<span class="note">Any length.</span></th><td>$30.00 each</td></tr>
           <tr><th scope="row">Audio cassette<span class="note">Both sides.</span></th><td>$20.00 each</td></tr>
-          <tr><th scope="row">CD or DVD</th><td>$20.00 each</td></tr>
+          <tr><th scope="row">CD or DVD</th><td>$10.00 each</td></tr>
           <tr class="group"><th colspan="2" scope="colgroup">Touch-ups</th></tr>
           <tr><th scope="row">Basic color correction<span class="note">Per page, print, slide or crop. Any size.</span></th><td>$0.50 each</td></tr>
           <tr><th scope="row">AI restoration<span class="note">Automated. Results vary, and there&rsquo;s no guarantee on quality.</span></th><td>$1.00 per photo</td></tr>
@@ -81,7 +81,7 @@
           <tr><th scope="row">Video slideshow<span class="note">A slideshow of your photos, made into a video.</span></th><td>$50.00</td></tr>
         </tbody>
       </table>
-      <p class="rates-foot">There&rsquo;s a $100 minimum order.</p>
+      <p class="rates-foot">There&rsquo;s a $100 minimum order. Turnaround is about two days for up to 250 scans, 4 tapes or 10 discs.</p>
     </div>
   </section>
 
@@ -145,7 +145,7 @@
           </div>
           <div class="est-cat" data-cat="disc" data-types="">
             <div class="est-row">
-              <label for="in-disc">CDs &amp; DVDs<span class="hint">$20.00 each</span></label>
+              <label for="in-disc">CDs &amp; DVDs<span class="hint">$10.00 each</span></label>
               <input id="in-disc" data-key="disc" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
             </div>
           </div>
@@ -163,6 +163,7 @@
           <h3>Your estimate</h3>
           <ul class="est-lines" id="est-lines"></ul>
           <div class="est-total"><span>Estimated total</span><strong id="est-total">$0.00</strong></div>
+          <p class="est-turn" id="est-turn" hidden></p>
           <p class="est-note">This is an estimate. We&rsquo;ll confirm the final price once we see what you have.</p>
           <div class="est-actions">
             <button type="button" class="pill pill-fill" id="est-send" disabled>Send us this estimate</button>
@@ -268,6 +269,7 @@
       SCAN_KEYS.forEach(function (k) { inputs[k] = document.querySelector('[data-key="' + k + '"]'); });
       var linesEl = document.getElementById('est-lines');
       var totalEl = document.getElementById('est-total');
+      var turnEl = document.getElementById('est-turn');
       var sendBtn = document.getElementById('est-send');
       var resetBtn = document.getElementById('est-reset');
 
@@ -409,6 +411,9 @@
           });
         }
 
+        var days = E.turnaround(st.vals);
+        turnEl.hidden = !days;
+        if (days) turnEl.textContent = 'Estimated turnaround: about ' + days + ' days';
         totalEl.textContent = E.formatMoney(r.total);
         sendBtn.disabled = !r.lines.length;
       }
@@ -481,6 +486,7 @@
         form.elements.message.value =
           'Here’s the estimate I put together on your website:\n\n' + E.describe(r) +
           (st.estimated ? '\n(My counts for the options above are rough guesses.)' : '') +
+          (E.turnaround(vals) ? '\n(Turnaround shown on the estimate: about ' + E.turnaround(vals) + ' days.)' : '') +
           '\n\nA little about what I have: ';
         var want = [];
         if (['printSmall', 'printLarge', 'pageSmall', 'pageLarge', 'crop'].some(function (k) { return E.toCount(vals[k]); })) want.push('Photos');

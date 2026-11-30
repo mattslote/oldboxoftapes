@@ -15,7 +15,7 @@
     crop:        { label: 'Individual photos cropped from album pages', unit: 50, per: 'each' },
     vhs:         { label: 'VHS tapes',                          unit: 3000, per: 'tape' },
     cassette:    { label: 'Audio cassettes',                    unit: 2000, per: 'tape' },
-    disc:        { label: 'CDs & DVDs',                         unit: 2000, per: 'disc' },
+    disc:        { label: 'CDs & DVDs',                         unit: 1000, per: 'disc' },
     archival:    { label: 'High DPI archival scan (2400 dpi)',  unit: 100, per: 'each' },
     color:       { label: 'Basic color correction',             unit: 50,  per: 'each' },
     ai:          { label: 'AI restoration',                     unit: 100, per: 'each' },
@@ -88,6 +88,20 @@
     };
   }
 
+  // Turnaround: one person, in two-day blocks. A block covers up to 250 scans, or 4 tapes
+  // (VHS or cassette), or 10 discs. Mixed orders add up. Album-page crops and touch-ups
+  // are not counted.
+  var SCAN_KEYS = ['printSmall', 'printLarge', 'slide', 'pageSmall', 'pageLarge'];
+  function turnaround(input) {
+    input = input || {};
+    var blocks = 0;
+    SCAN_KEYS.forEach(function (k) { blocks += toCount(input[k]) / 250; });
+    blocks += (toCount(input.vhs) + toCount(input.cassette)) / 4;
+    blocks += toCount(input.disc) / 10;
+    if (blocks === 0) return 0;
+    return Math.max(2, Math.ceil(blocks * 2));
+  }
+
   function describe(result) {
     var out = [];
     result.lines.forEach(function (l) {
@@ -110,6 +124,7 @@
     formatMoney: formatMoney,
     colorEligibleCount: colorEligibleCount,
     estimate: estimate,
+    turnaround: turnaround,
     describe: describe
   };
 
