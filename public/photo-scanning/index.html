@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta name="description" content="Photo scanning, VHS tapes and audio cassettes from Old Box of Tapes. See the prices and estimate your cost with the calculator.">
+  <meta name="description" content="Photo scanning, VHS tapes, audio cassettes, CDs and DVDs from Old Box of Tapes. See the prices and estimate your cost with the calculator.">
   <link rel="canonical" href="https://oldboxoftapes.com/photo-scanning/">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="theme-color" content="#f07c10">
@@ -16,7 +16,7 @@
   <meta property="og:site_name" content="Old Box of Tapes">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Cost Estimator &amp; Prices | Old Box of Tapes">
-  <meta property="og:description" content="Photo scanning, VHS tapes and audio cassettes. See the prices and estimate your cost with the calculator.">
+  <meta property="og:description" content="Photo scanning, VHS tapes, audio cassettes, CDs and DVDs. See the prices and estimate your cost with the calculator.">
   <meta property="og:url" content="https://oldboxoftapes.com/photo-scanning/">
   <meta property="og:image" content="https://oldboxoftapes.com/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
   <meta property="og:image:alt" content="A stack of old VHS videotapes against an orange background">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Cost Estimator &amp; Prices | Old Box of Tapes">
-  <meta name="twitter:description" content="Photo scanning, VHS tapes and audio cassettes. See the prices and estimate your cost with the calculator.">
+  <meta name="twitter:description" content="Photo scanning, VHS tapes, audio cassettes, CDs and DVDs. See the prices and estimate your cost with the calculator.">
   <meta name="twitter:image" content="https://oldboxoftapes.com/og-image.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,7 +49,7 @@
   <section class="band band-orange">
     <div class="wrap">
       <h1>Cost estimator</h1>
-      <p>Photos, album pages, slides, negatives, VHS tapes and audio cassettes, all handled by hand. Here&rsquo;s what it costs, and a calculator so you can work out your own box.</p>
+      <p>Photos, album pages, slides, negatives, VHS tapes, audio cassettes, CDs and DVDs, all handled by hand. Here&rsquo;s what it costs, and a calculator so you can work out your own box.</p>
     </div>
   </section>
 
@@ -66,9 +66,10 @@
           <tr><th scope="row">Album page, over 12x12&quot;</th><td>$6.00 per page</td></tr>
           <tr><th scope="row">Individual photo from an album page<span class="note">Optional. Each photo cropped out of the page scan.</span></th><td>+$0.50 each</td></tr>
           <tr><th scope="row">High DPI archival scan, 2400 dpi<span class="note">Optional upgrade for prints, slides and cropped photos.</span></th><td>+$1.00 each</td></tr>
-          <tr class="group"><th colspan="2" scope="colgroup">Tapes</th></tr>
+          <tr class="group"><th colspan="2" scope="colgroup">Tapes &amp; discs</th></tr>
           <tr><th scope="row">VHS tape<span class="note">Any length.</span></th><td>$30.00 each</td></tr>
-          <tr><th scope="row">Audio cassette<span class="note">Both sides.</span></th><td>$25.00 each</td></tr>
+          <tr><th scope="row">Audio cassette<span class="note">Both sides.</span></th><td>$20.00 each</td></tr>
+          <tr><th scope="row">CD or DVD</th><td>$20.00 each</td></tr>
           <tr class="group"><th colspan="2" scope="colgroup">Touch-ups</th></tr>
           <tr><th scope="row">Basic color correction<span class="note">Per page, print, slide or crop. Any size.</span></th><td>$0.50 each</td></tr>
           <tr><th scope="row">AI restoration<span class="note">Automated. Results vary, and there&rsquo;s no guarantee on quality.</span></th><td>$1.00 per photo</td></tr>
@@ -129,7 +130,7 @@
             </div>
           </div>
 
-          <h3 class="est-subhead">Tapes</h3>
+          <h3 class="est-subhead">Tapes &amp; discs</h3>
           <div class="est-cat" data-cat="vhs" data-types="">
             <div class="est-row">
               <label for="in-vhs">VHS tapes<span class="hint">$30.00 each</span></label>
@@ -138,8 +139,14 @@
           </div>
           <div class="est-cat" data-cat="cassette" data-types="">
             <div class="est-row">
-              <label for="in-cassette">Audio cassettes<span class="hint">$25.00 each</span></label>
+              <label for="in-cassette">Audio cassettes<span class="hint">$20.00 each</span></label>
               <input id="in-cassette" data-key="cassette" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+            </div>
+          </div>
+          <div class="est-cat" data-cat="disc" data-types="">
+            <div class="est-row">
+              <label for="in-disc">CDs &amp; DVDs<span class="hint">$20.00 each</span></label>
+              <input id="in-disc" data-key="disc" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
             </div>
           </div>
 
@@ -248,7 +255,7 @@
       var E = window.ScanEstimator;
 
       /* ---------- Estimator ---------- */
-      var SCAN_KEYS = ['printSmall', 'printLarge', 'slide', 'pageSmall', 'pageLarge', 'crop', 'vhs', 'cassette'];
+      var SCAN_KEYS = ['printSmall', 'printLarge', 'slide', 'pageSmall', 'pageLarge', 'crop', 'vhs', 'cassette', 'disc'];
       var TOUCHUPS = {
         archival: { label: 'High DPI archival scan (2400 dpi)', hint: '$1.00 each' },
         color:  { label: 'Basic color correction', hint: '$0.50 each' },
@@ -480,6 +487,7 @@
         if (E.toCount(vals.slide)) want.push('Slides', 'Negatives');
         if (E.toCount(vals.vhs)) want.push('Videotape');
         if (E.toCount(vals.cassette)) want.push('Audio cassette');
+        if (E.toCount(vals.disc)) want.push('DVD', 'CD');
         form.querySelectorAll('input[name=media]').forEach(function (cb) {
           cb.checked = want.indexOf(cb.value) !== -1;
         });

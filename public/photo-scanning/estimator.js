@@ -14,7 +14,8 @@
     pageLarge:   { label: 'Album pages, over 12x12"',           unit: 600, per: 'page' },
     crop:        { label: 'Individual photos cropped from album pages', unit: 50, per: 'each' },
     vhs:         { label: 'VHS tapes',                          unit: 3000, per: 'tape' },
-    cassette:    { label: 'Audio cassettes',                    unit: 2500, per: 'tape' },
+    cassette:    { label: 'Audio cassettes',                    unit: 2000, per: 'tape' },
+    disc:        { label: 'CDs & DVDs',                         unit: 2000, per: 'disc' },
     archival:    { label: 'High DPI archival scan (2400 dpi)',  unit: 100, per: 'each' },
     color:       { label: 'Basic color correction',             unit: 50,  per: 'each' },
     ai:          { label: 'AI restoration',                     unit: 100, per: 'each' },
@@ -24,7 +25,7 @@
     slideshow:   { label: 'Video slideshow',                    unit: 5000, per: 'flat' }
   };
 
-  var ORDER = ['printSmall', 'printLarge', 'slide', 'pageSmall', 'pageLarge', 'crop', 'vhs', 'cassette', 'archival', 'color', 'ai', 'manual'];
+  var ORDER = ['printSmall', 'printLarge', 'slide', 'pageSmall', 'pageLarge', 'crop', 'vhs', 'cassette', 'disc', 'archival', 'color', 'ai', 'manual'];
 
   // Everything that can be color corrected: prints, slides/negatives, album pages, and crops.
   var COLOR_ELIGIBLE = ['printSmall', 'printLarge', 'slide', 'pageSmall', 'pageLarge', 'crop'];
