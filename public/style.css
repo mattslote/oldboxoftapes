@@ -214,19 +214,41 @@ form label.check:has(input:checked) { border-color: var(--slate); background: #e
   transition: opacity .28s ease, transform .32s cubic-bezier(.22, .61, .36, 1);
 }
 .tu-collapse.open .tu-panel { opacity: 1; transform: none; }
-.tu-count[hidden] { display: none; }
-.tu-count:not([hidden]) { animation: tu-in .28s cubic-bezier(.22, .61, .36, 1); }
-@keyframes tu-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.tu-count-collapse {
+  display: grid; grid-template-rows: 0fr; opacity: 0;
+  transition: grid-template-rows .3s cubic-bezier(.22, .61, .36, 1), opacity .25s ease;
+}
+.tu-count-collapse.open { grid-template-rows: 1fr; opacity: 1; }
+.tu-count-inner { min-height: 0; overflow: hidden; }
+
+/* Checkboxes in the estimator: a quick tick-pop instead of the native snap */
+.est-card input[type=checkbox] {
+  appearance: none; -webkit-appearance: none;
+  display: inline-grid; place-content: center; flex: none;
+  width: 1.05rem; height: 1.05rem; margin: 0;
+  border: 1.5px solid #8b918b; border-radius: 4px; background: #fff;
+  transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
+}
+.est-card input[type=checkbox]::after {
+  content: ''; width: .55rem; height: .28rem; margin-top: -.08rem;
+  border-left: 2px solid #fff; border-bottom: 2px solid #fff;
+  transform: rotate(-45deg) scale(0);
+  transition: transform .2s cubic-bezier(.34, 1.56, .64, 1);
+}
+.est-card input[type=checkbox]:checked { background: var(--slate); border-color: var(--slate); }
+.est-card input[type=checkbox]:checked::after { transform: rotate(-45deg) scale(1); }
+.est-card input[type=checkbox]:active { transform: scale(.86); }
+.est-card input[type=checkbox]:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
-  .tu-collapse, .tu-panel { transition: none; }
-  .tu-count:not([hidden]) { animation: none; }
+  .tu-collapse, .tu-panel, .tu-count-collapse,
+  .est-card input[type=checkbox], .est-card input[type=checkbox]::after { transition: none; }
 }
 .tu-scope { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin-bottom: .5rem; font-weight: 600; }
 .tu-scope label, .tu-type-label, .tu-count { display: inline-flex; align-items: baseline; gap: .4rem; cursor: pointer; font-weight: inherit; }
-.tu-type { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .35rem 1rem; padding: .35rem 0; }
+.tu-type { padding: .35rem 0; }
 .tu-type-label { font-weight: 400; flex-wrap: wrap; }
 .tu-type-label .hint { margin: 0; }
-.tu-count { font-size: .85rem; font-weight: 400; align-items: center; }
+.tu-count { font-size: .85rem; font-weight: 400; align-items: center; padding: .4rem 3px .15rem 1.6rem; }
 .tu-count input { width: 5rem; padding: .4rem; font: inherit; font-size: .9rem; text-align: right; border: 1px solid #b9bdb9; background: #fff; border-radius: 0; }
 .est-row .hint { display: block; font-weight: 400; font-size: .8rem; color: #555; margin-top: .1rem; }
 .est-row input {

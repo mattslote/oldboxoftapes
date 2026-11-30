@@ -302,17 +302,22 @@
           lab.appendChild(box);
           lab.appendChild(document.createTextNode(' ' + TOUCHUPS[t].label));
           lab.appendChild(make('span', 'hint', TOUCHUPS[t].hint));
+          // "About how many" eases open under the option (see .tu-count-collapse in style.css).
+          var countCollapse = make('div', 'tu-count-collapse');
+          countCollapse.inert = true;
+          var countInner = make('div', 'tu-count-inner');
           var countWrap = make('label', 'tu-count');
-          countWrap.hidden = true;
           countWrap.appendChild(document.createTextNode('About how many '));
           var count = field('number');
           count.min = '0'; count.step = '1'; count.placeholder = '0';
           count.setAttribute('inputmode', 'numeric');
           countWrap.appendChild(count);
+          countInner.appendChild(countWrap);
+          countCollapse.appendChild(countInner);
           row.appendChild(lab);
-          row.appendChild(countWrap);
+          row.appendChild(countCollapse);
           panel.appendChild(row);
-          types[t] = { box: box, count: count, countWrap: countWrap };
+          types[t] = { box: box, count: count, collapse: countCollapse };
         });
 
         tu.appendChild(toggle);
@@ -348,7 +353,9 @@
         c.collapse.inert = !c.enable.checked;
         var some = c.radios.some.checked;
         c.allowed.forEach(function (t) {
-          c.types[t].countWrap.hidden = !(some && c.types[t].box.checked);
+          var show = some && c.types[t].box.checked;
+          c.types[t].collapse.classList.toggle('open', show);
+          c.types[t].collapse.inert = !show;
         });
       }
 
