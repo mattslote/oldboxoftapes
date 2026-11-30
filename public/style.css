@@ -304,3 +304,12 @@ form label.check:has(input:checked) { border-color: var(--slate); background: #e
   .examples .wide { grid-template-columns: 1fr; gap: .75rem; }
   .examples .wide figcaption { font-size: 1.15rem; }
 }
+
+/* Terms page */
+.terms { max-width: 44rem; margin: 0 auto; padding: 3rem 1.5rem 4rem; line-height: 1.65; }
+.terms h2 { margin: 2.2rem 0 .6rem; font-size: 1.35rem; }
+.terms h2:first-child { margin-top: 0; }
+.terms ul { margin: 0; padding-left: 1.25rem; }
+.terms li { margin-bottom: .6rem; }
+.terms-date { margin-top: 2.5rem; color: #666; font-size: .9rem; }
+.terms-link { margin: .5rem 0 0; font-size: .9rem; }
