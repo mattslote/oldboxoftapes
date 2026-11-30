@@ -128,7 +128,6 @@
         <div class="est-card est-summary" aria-live="polite">
           <h3>Your estimate</h3>
           <ul class="est-lines" id="est-lines"></ul>
-          <p class="est-min" id="est-min" hidden></p>
           <div class="est-total"><span>Estimated total</span><strong id="est-total">$0.00</strong></div>
           <p class="est-note">This is an estimate. We&rsquo;ll confirm the final price once we see what you have.</p>
           <div class="est-actions">
@@ -212,6 +211,7 @@
       <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="pill" type="submit">Send</button>
       <p class="form-status" role="status" aria-live="polite"></p>
+      <p class="form-foot">Photo scanning orders have a $100 minimum.</p>
     </form>
   </dialog>
 
@@ -225,7 +225,6 @@
       document.querySelectorAll('[data-key]').forEach(function (el) { inputs[el.getAttribute('data-key')] = el; });
       var linesEl = document.getElementById('est-lines');
       var totalEl = document.getElementById('est-total');
-      var minEl = document.getElementById('est-min');
       var sendBtn = document.getElementById('est-send');
       var resetBtn = document.getElementById('est-reset');
       var allBtn = document.getElementById('color-all');
@@ -264,11 +263,6 @@
         }
 
         totalEl.textContent = E.formatMoney(r.total);
-        minEl.hidden = !r.minimumApplied;
-        if (r.minimumApplied) {
-          minEl.textContent = 'Your subtotal is ' + E.formatMoney(r.subtotal) + ', and the minimum order is ' +
-            E.formatMoney(E.MINIMUM) + '. You’d have ' + E.formatMoney(r.shortOfMinimum) + ' of room for more.';
-        }
         sendBtn.disabled = !r.lines.length;
       }
 

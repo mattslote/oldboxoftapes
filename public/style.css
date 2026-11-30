@@ -131,6 +131,7 @@ form label.check:has(input:checked) { border-color: var(--slate); background: #e
 .form-status { min-height: 1.5em; margin: 1rem 0 0; font-size: .9rem; }
 .form-status.ok { color: #1f6b3a; }
 .form-status.err { color: #a12a1b; }
+.form-foot { margin: .25rem 0 0; font-size: .8rem; color: #555; }
 .hp { position: absolute; left: -9999px; }
 .phone-field[hidden] { display: none; }
 
@@ -204,8 +205,6 @@ form label.check:has(input:checked) { border-color: var(--slate); background: #e
 .est-lines li { display: flex; justify-content: space-between; gap: 1rem; padding: .4rem 0; border-bottom: 1px dashed #cfd2cf; }
 .est-lines li span:last-child { white-space: nowrap; font-weight: 600; }
 .est-lines li.empty { display: block; color: #666; border: 0; }
-.est-min { margin: 0 0 .5rem; padding: .6rem .8rem; background: #fdf0dc; border-left: 4px solid var(--orange); font-size: .85rem; }
-.est-min[hidden] { display: none; }
 .est-total { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--serif); font-size: 1.25rem; margin: 1rem 0 .25rem; }
 .est-total strong { font-size: 2rem; }
 .est-note { margin: 0; font-size: .8rem; color: #555; }
