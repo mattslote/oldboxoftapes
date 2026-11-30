@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photo Scanning Prices &amp; Estimator | Old Box of Tapes</title>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="description" content="Hand-scanned photo prints, album pages, 35mm slides and negatives from Old Box of Tapes. See the prices and estimate your cost with the calculator.">
+  <link rel="canonical" href="https://oldboxoftapes.com/photo-scanning/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#f07c10">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Old Box of Tapes">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Photo Scanning Prices &amp; Estimator | Old Box of Tapes">
+  <meta property="og:description" content="Hand-scanned photo prints, album pages, 35mm slides and negatives. See the prices and estimate your cost with the calculator.">
+  <meta property="og:url" content="https://oldboxoftapes.com/photo-scanning/">
+  <meta property="og:image" content="https://oldboxoftapes.com/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A stack of old VHS videotapes against an orange background">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Photo Scanning Prices &amp; Estimator | Old Box of Tapes">
+  <meta name="twitter:description" content="Hand-scanned photo prints, album pages, 35mm slides and negatives. See the prices and estimate your cost with the calculator.">
+  <meta name="twitter:image" content="https://oldboxoftapes.com/og-image.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="/style.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QC63EGZDML"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-QC63EGZDML');
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <nav><a href="/photo-scanning/" aria-current="page">photo scanning</a><a href="#contact" data-open-contact>contact</a></nav>
+    <a class="brand" href="/" aria-label="Old Box of Tapes"><img src="/img/logo.png" alt="Old Box of Tapes" width="105" height="100"></a>
+    <span></span>
+  </header>
+
+  <section class="band band-orange">
+    <div class="wrap">
+      <h1>Photo scanning</h1>
+      <p>Prints, album pages, slides and negatives, all scanned by hand. Here&rsquo;s what it costs, and a calculator so you can work out your own box of photos.</p>
+    </div>
+  </section>
+
+  <section class="band band-cream" id="prices">
+    <div class="wrap">
+      <h2 class="section-title">What it costs</h2>
+      <table class="rates">
+        <tbody>
+          <tr class="group"><th colspan="2" scope="colgroup">Scanning</th></tr>
+          <tr><th scope="row">Photo print, up to 5x7</th><td>$0.75 each</td></tr>
+          <tr><th scope="row">Photo print, over 5x7</th><td>$1.25 each</td></tr>
+          <tr><th scope="row">35mm slide or negative</th><td>$2.00 each</td></tr>
+          <tr><th scope="row">Album page, up to 12x12&quot;<span class="note">The whole page, with captions and handwriting.</span></th><td>$4.00 per page</td></tr>
+          <tr><th scope="row">Album page, over 12x12&quot;</th><td>$6.00 per page</td></tr>
+          <tr><th scope="row">Individual photo from an album page<span class="note">Optional. Each photo cropped out of the page scan.</span></th><td>+$0.50 each</td></tr>
+          <tr class="group"><th colspan="2" scope="colgroup">Touch-ups</th></tr>
+          <tr><th scope="row">Basic color correction<span class="note">Per page, print, slide or crop. Any size.</span></th><td>$0.50 each</td></tr>
+          <tr><th scope="row">AI restoration<span class="note">Automated. Results vary, and there&rsquo;s no guarantee on quality.</span></th><td>$1.00 per photo</td></tr>
+          <tr><th scope="row">Manual restoration<span class="note">Repaired by hand.</span></th><td>$5.00 per photo</td></tr>
+        </tbody>
+      </table>
+      <p class="rates-foot">There&rsquo;s a $100 minimum order.</p>
+    </div>
+  </section>
+
+  <section class="band band-sky" id="estimate">
+    <div class="wrap wide">
+      <h2 class="section-title">Estimate your cost</h2>
+      <p class="band-intro">Fill in what you have. Leave anything blank that doesn&rsquo;t apply.</p>
+
+      <div class="estimator">
+        <div class="est-card">
+          <h3>What are we scanning?</h3>
+          <div class="est-row">
+            <label for="in-printSmall">Photo prints, up to 5x7<span class="hint">$0.75 each</span></label>
+            <input id="in-printSmall" data-key="printSmall" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+          </div>
+          <div class="est-row">
+            <label for="in-printLarge">Photo prints, over 5x7<span class="hint">$1.25 each</span></label>
+            <input id="in-printLarge" data-key="printLarge" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+          </div>
+          <div class="est-row">
+            <label for="in-slide">35mm slides &amp; negatives<span class="hint">$2.00 each</span></label>
+            <input id="in-slide" data-key="slide" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+          </div>
+          <div class="est-row">
+            <label for="in-pageSmall">Album pages, up to 12x12&quot;<span class="hint">$4.00 per page, captions included</span></label>
+            <input id="in-pageSmall" data-key="pageSmall" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+          </div>
+          <div class="est-row">
+            <label for="in-pageLarge">Album pages, over 12x12&quot;<span class="hint">$6.00 per page</span></label>
+            <input id="in-pageLarge" data-key="pageLarge" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+          </div>
+          <div class="est-row">
+            <label for="in-crop">Individual photos from album pages<span class="hint">+$0.50 each. Optional. Without it you get the full page scan.</span></label>
+            <input id="in-crop" data-key="crop" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+          </div>
+
+          <h3 class="est-subhead">Touch-ups</h3>
+          <div class="est-row">
+            <label for="in-color">Basic color correction<span class="hint">$0.50 per item, any size</span>
+              <button type="button" class="link-btn" id="color-all">Correct everything (0 items)</button>
+            </label>
+            <input id="in-color" data-key="color" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+          </div>
+          <div class="est-row">
+            <label for="in-ai">AI restoration<span class="hint">$1.00 per photo. Results vary, no guarantee.</span></label>
+            <input id="in-ai" data-key="ai" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+          </div>
+          <div class="est-row">
+            <label for="in-manual">Manual restoration<span class="hint">$5.00 per photo</span></label>
+            <input id="in-manual" data-key="manual" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+          </div>
+        </div>
+
+        <div class="est-card est-summary" aria-live="polite">
+          <h3>Your estimate</h3>
+          <ul class="est-lines" id="est-lines"></ul>
+          <p class="est-min" id="est-min" hidden></p>
+          <div class="est-total"><span>Estimated total</span><strong id="est-total">$0.00</strong></div>
+          <p class="est-note">This is an estimate. We&rsquo;ll confirm the final price once we see what you have.</p>
+          <div class="est-actions">
+            <button type="button" class="pill pill-fill" id="est-send" disabled>Send us this estimate</button>
+            <button type="button" class="pill pill-line" id="est-reset">Start over</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-cream" id="examples">
+    <div class="wrap wide">
+      <h2 class="section-title">What you get</h2>
+      <div class="examples">
+        <figure>
+          <img src="/img/scan-example-original.webp" width="1000" height="945" loading="lazy" alt="A family snapshot of four people near tall pine trees, faded to a heavy orange-red tint">
+          <figcaption>Original scan</figcaption>
+        </figure>
+        <figure>
+          <img src="/img/scan-example-corrected.webp" width="1000" height="1004" loading="lazy" alt="The same snapshot after color correction, with a natural blue sky and normal skin tones">
+          <figcaption>With basic color correction</figcaption>
+        </figure>
+        <p class="examples-text">A badly yellowed, faded print before and after basic color correction. It&rsquo;s $0.50 per item, whatever the size.</p>
+        <figure class="wide">
+          <img src="/img/scan-example-album-page.webp" width="1400" height="721" loading="lazy" alt="A scanned album page with a cut-out photo of a man carrying a toddler on his shoulders, next to the handwritten caption &quot;Eleven Months&quot;">
+          <figcaption>An album page scanned in place. The photo and its handwritten caption stay together.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-cream band-tight" id="notes">
+    <div class="wrap">
+      <h4>Good to know</h4>
+      <ul class="notes">
+        <li><strong>Old albums.</strong> Photos stuck down with glue, under old plastic film, can&rsquo;t come out without damage. We scan those pages in place, in sections for big pages. Newer albums with static-cling pages are different: the photos come out and are scanned as prints.</li>
+        <li><strong>Aged film.</strong> Old plastic overlays can add some haze or yellowing to a scan. Color correction helps.</li>
+        <li><strong>Restoration.</strong> AI restoration is automated and results vary, so there&rsquo;s no guarantee on quality. Manual restoration is done by hand.</li>
+        <li><strong>Something else?</strong> Not sure how your photos or albums would be priced? Just ask.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="#contact" data-open-contact>Get in Touch</a></li>
+    </ul>
+    <p class="copy">© Old Box of Tapes</p>
+  </footer>
+
+  <dialog id="contact" class="contact-dialog" aria-labelledby="contact-title">
+    <button class="dialog-close" type="button" aria-label="Close" data-close-contact>&times;</button>
+    <h2 id="contact-title">Get the ball rolling.</h2>
+    <p>We reply by the next business day. Or call <a href="tel:+15093090605">509.309.0605</a>.</p>
+
+    <form id="contact-form" novalidate>
+      <label>Name <input type="text" name="name" required autocomplete="name"></label>
+      <label>Email <input type="email" name="email" required autocomplete="email"></label>
+      <fieldset class="media-choices">
+        <legend>What would you like digitized?</legend>
+        <label class="check"><input type="checkbox" name="media" value="Videotape"> Videotape</label>
+        <label class="check"><input type="checkbox" name="media" value="Film"> Film</label>
+        <label class="check"><input type="checkbox" name="media" value="Slides"> Slides</label>
+        <label class="check"><input type="checkbox" name="media" value="Negatives"> Negatives</label>
+        <label class="check"><input type="checkbox" name="media" value="Photos"> Photos</label>
+        <label class="check"><input type="checkbox" name="media" value="Audio cassette"> Audio cassette</label>
+        <label class="check"><input type="checkbox" name="media" value="DVD"> DVD</label>
+        <label class="check"><input type="checkbox" name="media" value="CD"> CD</label>
+        <label class="check"><input type="checkbox" name="media" value="Something else"> Something else</label>
+      </fieldset>
+      <label>Message <textarea name="message" required></textarea></label>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="pill" type="submit">Send</button>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </dialog>
+
+  <script src="/photo-scanning/estimator.js"></script>
+  <script>
+    (function () {
+      var E = window.ScanEstimator;
+
+      /* ---------- Estimator ---------- */
+      var inputs = {};
+      document.querySelectorAll('[data-key]').forEach(function (el) { inputs[el.getAttribute('data-key')] = el; });
+      var linesEl = document.getElementById('est-lines');
+      var totalEl = document.getElementById('est-total');
+      var minEl = document.getElementById('est-min');
+      var sendBtn = document.getElementById('est-send');
+      var resetBtn = document.getElementById('est-reset');
+      var allBtn = document.getElementById('color-all');
+
+      function values() {
+        var v = {};
+        Object.keys(inputs).forEach(function (k) { v[k] = inputs[k].value; });
+        return v;
+      }
+
+      function render() {
+        var vals = values();
+        var r = E.estimate(vals);
+        var eligible = E.colorEligibleCount(vals);
+
+        allBtn.textContent = 'Correct everything (' + eligible + ' item' + (eligible === 1 ? '' : 's') + ')';
+        allBtn.disabled = eligible === 0;
+
+        linesEl.textContent = '';
+        if (!r.lines.length) {
+          var empty = document.createElement('li');
+          empty.className = 'empty';
+          empty.textContent = 'Add a count on the left and your estimate shows up here.';
+          linesEl.appendChild(empty);
+        } else {
+          r.lines.forEach(function (l) {
+            var li = document.createElement('li');
+            var left = document.createElement('span');
+            left.textContent = l.qty + ' × ' + l.label;
+            var right = document.createElement('span');
+            right.textContent = E.formatMoney(l.amount);
+            li.appendChild(left);
+            li.appendChild(right);
+            linesEl.appendChild(li);
+          });
+        }
+
+        totalEl.textContent = E.formatMoney(r.total);
+        minEl.hidden = !r.minimumApplied;
+        if (r.minimumApplied) {
+          minEl.textContent = 'Your subtotal is ' + E.formatMoney(r.subtotal) + ', and the minimum order is ' +
+            E.formatMoney(E.MINIMUM) + '. You’d have ' + E.formatMoney(r.shortOfMinimum) + ' of room for more.';
+        }
+        sendBtn.disabled = !r.lines.length;
+      }
+
+      Object.keys(inputs).forEach(function (k) {
+        inputs[k].addEventListener('input', render);
+      });
+      allBtn.addEventListener('click', function () {
+        inputs.color.value = E.colorEligibleCount(values()) || '';
+        render();
+      });
+      resetBtn.addEventListener('click', function () {
+        Object.keys(inputs).forEach(function (k) { inputs[k].value = ''; });
+        render();
+      });
+      render();
+
+      /* ---------- Contact dialog (same as the home page) ---------- */
+      var dlg = document.getElementById('contact');
+      var form = document.getElementById('contact-form');
+      var status = form.querySelector('.form-status');
+
+      function openDlg() {
+        if (!dlg.open) dlg.showModal();
+        history.replaceState(null, '', '#contact');
+      }
+      function closeDlg() {
+        dlg.close();
+      }
+      dlg.addEventListener('close', function () {
+        if (location.hash === '#contact') history.replaceState(null, '', location.pathname + location.search);
+      });
+
+      document.querySelectorAll('[data-open-contact]').forEach(function (a) {
+        a.addEventListener('click', function (e) { e.preventDefault(); openDlg(); });
+      });
+      document.querySelectorAll('[data-close-contact]').forEach(function (b) {
+        b.addEventListener('click', closeDlg);
+      });
+      // Click on the backdrop closes the dialog
+      dlg.addEventListener('click', function (e) {
+        var r = dlg.getBoundingClientRect();
+        var inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+        if (!inside) closeDlg();
+      });
+      if (location.hash === '#contact') openDlg();
+
+      // "Send us this estimate": open the contact form with the estimate filled in
+      sendBtn.addEventListener('click', function () {
+        var vals = values();
+        var r = E.estimate(vals);
+        if (!r.lines.length) return;
+        form.elements.message.value =
+          'Here’s the estimate I put together on your website:\n\n' + E.describe(r) + '\n\nA little about what I have: ';
+        var want = ['Photos'];
+        if (E.toCount(vals.slide)) want.push('Slides', 'Negatives');
+        form.querySelectorAll('input[name=media]').forEach(function (cb) {
+          cb.checked = want.indexOf(cb.value) !== -1;
+        });
+        if (window.gtag) gtag('event', 'send_estimate', { value: r.total / 100, currency: 'USD' });
+        openDlg();
+      });
+
+      var btn = form.querySelector('button[type=submit]');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        status.className = 'form-status';
+        if (!form.checkValidity()) { form.reportValidity(); return; }
+        var fd = new FormData(form);
+        var data = {
+          name: fd.get('name'),
+          email: fd.get('email'),
+          media: fd.getAll('media'),
+          message: fd.get('message'),
+          website: fd.get('website')
+        };
+        btn.disabled = true; btn.textContent = 'Sending…';
+        fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(data)
+        }).then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (out) {
+            if (!r.ok) throw new Error(out.error || 'Something went wrong.');
+            if (window.gtag) gtag('event', 'generate_lead');
+            form.reset();
+            status.className = 'form-status ok';
+            status.textContent = 'Thanks! Your message is on its way. We’ll get back to you by the next business day.';
+          });
+        }).catch(function (err) {
+          status.className = 'form-status err';
+          status.textContent = err.message;
+        }).then(function () {
+          btn.disabled = false; btn.textContent = 'Send';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
