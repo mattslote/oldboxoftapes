@@ -111,11 +111,10 @@ a { color: inherit; }
   position: sticky; top: .6rem; z-index: 2;
   display: grid; place-items: center; width: 2.2rem; height: 2.2rem; padding: 0 0 .15rem;
   margin: 0 -1.6rem -2.2rem auto;
-  background: var(--cream); border: 0; border-radius: 50%; cursor: pointer;
+  background: none; border: 0; cursor: pointer;
   font-size: 1.7rem; line-height: 1; color: var(--slate);
-  box-shadow: 0 0 0 1px rgba(90, 100, 91, .25);
 }
-.dialog-close:hover { background: #eef0ee; }
+.dialog-close:hover { color: #000; }
 form label { display: block; font-weight: 600; margin: 0 0 1rem; }
 form input, form textarea {
   display: block; width: 100%; margin-top: .3rem; padding: .8rem;
