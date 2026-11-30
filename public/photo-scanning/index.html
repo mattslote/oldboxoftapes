@@ -65,6 +65,7 @@
           <tr><th scope="row">Album page, up to 12x12&quot;<span class="note">The whole page, with captions and handwriting.</span></th><td>$4.00 per page</td></tr>
           <tr><th scope="row">Album page, over 12x12&quot;</th><td>$6.00 per page</td></tr>
           <tr><th scope="row">Individual photo from an album page<span class="note">Optional. Each photo cropped out of the page scan.</span></th><td>+$0.50 each</td></tr>
+          <tr><th scope="row">High DPI archival scan, 2400 dpi<span class="note">Optional upgrade for prints, slides and cropped photos.</span></th><td>+$1.00 each</td></tr>
           <tr class="group"><th colspan="2" scope="colgroup">Touch-ups</th></tr>
           <tr><th scope="row">Basic color correction<span class="note">Per page, print, slide or crop. Any size.</span></th><td>$0.50 each</td></tr>
           <tr><th scope="row">AI restoration<span class="note">Automated. Results vary, and there&rsquo;s no guarantee on quality.</span></th><td>$1.00 per photo</td></tr>
@@ -88,19 +89,19 @@
       <div class="estimator">
         <div class="est-card">
           <h3>What are we scanning?</h3>
-          <div class="est-cat" data-cat="printSmall" data-types="color,ai,manual">
+          <div class="est-cat" data-cat="printSmall" data-types="archival,color,ai,manual">
             <div class="est-row">
               <label for="in-printSmall">Photo prints, up to 5x7<span class="hint">$0.75 each</span></label>
               <input id="in-printSmall" data-key="printSmall" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
             </div>
           </div>
-          <div class="est-cat" data-cat="printLarge" data-types="color,ai,manual">
+          <div class="est-cat" data-cat="printLarge" data-types="archival,color,ai,manual">
             <div class="est-row">
               <label for="in-printLarge">Photo prints, over 5x7<span class="hint">$1.25 each</span></label>
               <input id="in-printLarge" data-key="printLarge" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
             </div>
           </div>
-          <div class="est-cat" data-cat="slide" data-types="color,ai,manual">
+          <div class="est-cat" data-cat="slide" data-types="archival,color,ai,manual">
             <div class="est-row">
               <label for="in-slide">35mm slides &amp; negatives<span class="hint">$2.00 each</span></label>
               <input id="in-slide" data-key="slide" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
@@ -118,7 +119,7 @@
               <input id="in-pageLarge" data-key="pageLarge" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
             </div>
           </div>
-          <div class="est-cat" data-cat="crop" data-types="color,ai,manual">
+          <div class="est-cat" data-cat="crop" data-types="archival,color,ai,manual">
             <div class="est-row">
               <label for="in-crop">Individual photos from album pages<span class="hint">+$0.50 each. Optional. Without it you get the full page scan.</span></label>
               <input id="in-crop" data-key="crop" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
@@ -232,6 +233,7 @@
       /* ---------- Estimator ---------- */
       var SCAN_KEYS = ['printSmall', 'printLarge', 'slide', 'pageSmall', 'pageLarge', 'crop'];
       var TOUCHUPS = {
+        archival: { label: 'High DPI archival scan (2400 dpi)', hint: '$1.00 each' },
         color:  { label: 'Basic color correction', hint: '$0.50 each' },
         ai:     { label: 'AI restoration', hint: '$1.00 each. Results vary, no guarantee.' },
         manual: { label: 'Manual restoration', hint: '$5.00 each' }
@@ -257,7 +259,7 @@
         return i;
       }
 
-      // Under each category: "Add touch-ups" > all or some > which touch-ups (> about how many)
+      // Under each category: "Add options" > all or some > which options (> about how many)
       var cats = [];
       document.querySelectorAll('.est-cat').forEach(function (catEl) {
         var key = catEl.getAttribute('data-cat');
@@ -267,7 +269,7 @@
         var toggle = make('label', 'tu-toggle');
         var enable = field('checkbox');
         toggle.appendChild(enable);
-        toggle.appendChild(document.createTextNode(' Add touch-ups'));
+        toggle.appendChild(document.createTextNode(' Add options'));
 
         // The panel eases open and closed (see .tu-collapse in style.css).
         var collapse = make('div', 'tu-collapse');
@@ -323,7 +325,7 @@
 
       // Scan counts plus touch-up totals across all categories.
       function state() {
-        var vals = { color: 0, ai: 0, manual: 0 };
+        var vals = { archival: 0, color: 0, ai: 0, manual: 0 };
         var estimated = false;
         SCAN_KEYS.forEach(function (k) { vals[k] = inputs[k].value; });
         document.querySelectorAll('input[name=delivery]').forEach(function (cb) { vals[cb.value] = cb.checked; });
@@ -446,7 +448,7 @@
         if (!r.lines.length) return;
         form.elements.message.value =
           'Here’s the estimate I put together on your website:\n\n' + E.describe(r) +
-          (st.estimated ? '\n(My touch-up counts are rough guesses.)' : '') +
+          (st.estimated ? '\n(My counts for the options above are rough guesses.)' : '') +
           '\n\nA little about what I have: ';
         var want = ['Photos'];
         if (E.toCount(vals.slide)) want.push('Slides', 'Negatives');
