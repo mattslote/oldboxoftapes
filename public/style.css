@@ -95,7 +95,7 @@ a { color: inherit; }
   width: min(92vw, 34rem);
   max-height: 92vh;
   overflow: auto;
-  padding: 3rem 2.5rem 2.5rem;
+  padding: .6rem 2.5rem 2.5rem;
   border: 0;
   background: var(--cream);
   color: var(--ink);
@@ -103,13 +103,19 @@ a { color: inherit; }
   box-shadow: 0 20px 60px rgba(0,0,0,.35);
 }
 .contact-dialog::backdrop { background: rgba(35, 40, 37, .65); }
-.contact-dialog h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.8rem, 5vw, 2.4rem); margin: 0 0 .5rem; }
+.contact-dialog h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.8rem, 5vw, 2.4rem); margin: 2.4rem 0 .5rem; }
 .contact-dialog > p { margin: 0 0 1.75rem; }
+/* Sticky so the X stays in the top right while the form scrolls. It sits in the dialog's
+   top padding and takes no space of its own (margin-bottom cancels its height). */
 .dialog-close {
-  position: absolute; top: .6rem; right: .9rem;
-  background: none; border: 0; cursor: pointer;
-  font-size: 2rem; line-height: 1; color: var(--slate);
+  position: sticky; top: .6rem; z-index: 2;
+  display: grid; place-items: center; width: 2.2rem; height: 2.2rem; padding: 0 0 .15rem;
+  margin: 0 -1.6rem -2.2rem auto;
+  background: var(--cream); border: 0; border-radius: 50%; cursor: pointer;
+  font-size: 1.7rem; line-height: 1; color: var(--slate);
+  box-shadow: 0 0 0 1px rgba(90, 100, 91, .25);
 }
+.dialog-close:hover { background: #eef0ee; }
 form label { display: block; font-weight: 600; margin: 0 0 1rem; }
 form input, form textarea {
   display: block; width: 100%; margin-top: .3rem; padding: .8rem;
@@ -159,7 +165,9 @@ form label.check:has(input:checked) { border-color: var(--slate); background: #e
   .hero-inner { text-align: right; width: auto; max-width: 100%; }
   .hero h1 { font-size: clamp(2rem, 9vw, 3rem); margin-bottom: 22vw; }
   .pill { min-width: 11rem; padding: 1rem 1.5rem; }
-  .contact-dialog { padding: 2.5rem 1.5rem 1.75rem; }
+  .contact-dialog { padding: .6rem 1.5rem 1.75rem; }
+  .contact-dialog h2 { margin-top: 1.9rem; }
+  .dialog-close { margin-right: -.6rem; }
 }
 
 /* Photo scanning page */
