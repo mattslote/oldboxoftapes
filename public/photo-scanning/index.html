@@ -256,8 +256,13 @@
         toggle.appendChild(enable);
         toggle.appendChild(document.createTextNode(' Add touch-ups'));
 
+        // The panel eases open and closed (see .tu-collapse in style.css).
+        var collapse = make('div', 'tu-collapse');
+        collapse.inert = true;
+        var wrap = make('div', 'tu-panel-wrap');
         var panel = make('div', 'tu-panel');
-        panel.hidden = true;
+        wrap.appendChild(panel);
+        collapse.appendChild(wrap);
 
         var scope = make('div', 'tu-scope');
         var radios = {};
@@ -296,9 +301,9 @@
         });
 
         tu.appendChild(toggle);
-        tu.appendChild(panel);
+        tu.appendChild(collapse);
         catEl.appendChild(tu);
-        cats.push({ key: key, allowed: allowed, enable: enable, panel: panel, radios: radios, types: types });
+        cats.push({ key: key, allowed: allowed, enable: enable, collapse: collapse, radios: radios, types: types });
         tu.addEventListener('change', render);
         tu.addEventListener('input', render);
       });
@@ -323,7 +328,8 @@
       }
 
       function syncCat(c) {
-        c.panel.hidden = !c.enable.checked;
+        c.collapse.classList.toggle('open', c.enable.checked);
+        c.collapse.inert = !c.enable.checked;
         var some = c.radios.some.checked;
         c.allowed.forEach(function (t) {
           c.types[t].countWrap.hidden = !(some && c.types[t].box.checked);
