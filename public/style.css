@@ -191,6 +191,14 @@ form label.check:has(input:checked) { border-color: var(--slate); background: #e
 .est-row { display: grid; grid-template-columns: 1fr 6.5rem; gap: 1rem; align-items: start; padding: .7rem 0; border-bottom: 1px solid #e4e6e4; }
 .est-row:last-child { border-bottom: 0; }
 .est-row label { font-weight: 600; }
+.est-card h3.est-subhead { margin-top: 1.5rem; }
+.est-help { margin: -.35rem 0 .75rem; font-size: .85rem; color: #555; }
+.est-delivery { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: .75rem; }
+.est-choice { display: flex; align-items: flex-start; gap: .6rem; padding: .75rem .9rem; border: 1px solid #b9bdb9; border-radius: 12px; cursor: pointer; background: #fff; transition: border-color .2s ease, background-color .2s ease; }
+.est-choice input { width: 1.05rem; height: 1.05rem; margin: .15rem 0 0; accent-color: var(--slate); flex: none; }
+.est-choice strong { display: block; font-weight: 600; }
+.est-choice .hint { display: block; font-size: .8rem; color: #555; }
+.est-choice:has(input:checked) { border-color: var(--slate); background: #eef2f2; }
 .est-cat { border-bottom: 1px solid #e4e6e4; padding-bottom: .6rem; }
 .est-cat:last-child { border-bottom: 0; padding-bottom: 0; }
 .est-cat .est-row { border-bottom: 0; padding-bottom: .4rem; }

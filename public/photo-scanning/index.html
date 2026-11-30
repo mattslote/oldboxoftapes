@@ -69,6 +69,11 @@
           <tr><th scope="row">Basic color correction<span class="note">Per page, print, slide or crop. Any size.</span></th><td>$0.50 each</td></tr>
           <tr><th scope="row">AI restoration<span class="note">Automated. Results vary, and there&rsquo;s no guarantee on quality.</span></th><td>$1.00 per photo</td></tr>
           <tr><th scope="row">Manual restoration<span class="note">Retouched in Photoshop.</span></th><td>$5.00 per photo</td></tr>
+          <tr class="group"><th colspan="2" scope="colgroup">Delivery</th></tr>
+          <tr><th scope="row">Digital download</th><td>Free</td></tr>
+          <tr><th scope="row">USB thumb drive</th><td>$30.00</td></tr>
+          <tr class="group"><th colspan="2" scope="colgroup">Extras</th></tr>
+          <tr><th scope="row">Video slideshow<span class="note">A slideshow of your photos, made into a video.</span></th><td>$50.00</td></tr>
         </tbody>
       </table>
       <p class="rates-foot">There&rsquo;s a $100 minimum order.</p>
@@ -118,6 +123,14 @@
               <label for="in-crop">Individual photos from album pages<span class="hint">+$0.50 each. Optional. Without it you get the full page scan.</span></label>
               <input id="in-crop" data-key="crop" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
             </div>
+          </div>
+
+          <h3 class="est-subhead">Delivery &amp; extras</h3>
+          <p class="est-help">Pick one or all.</p>
+          <div class="est-delivery">
+            <label class="est-choice"><input type="checkbox" name="delivery" value="download" checked><span><strong>Digital download</strong><span class="hint">Free</span></span></label>
+            <label class="est-choice"><input type="checkbox" name="delivery" value="usb"><span><strong>USB thumb drive</strong><span class="hint">+$30.00</span></span></label>
+            <label class="est-choice"><input type="checkbox" name="delivery" value="slideshow"><span><strong>Video slideshow</strong><span class="hint">+$50.00. Your photos as a video.</span></span></label>
           </div>
         </div>
 
@@ -313,6 +326,7 @@
         var vals = { color: 0, ai: 0, manual: 0 };
         var estimated = false;
         SCAN_KEYS.forEach(function (k) { vals[k] = inputs[k].value; });
+        document.querySelectorAll('input[name=delivery]').forEach(function (cb) { vals[cb.value] = cb.checked; });
         cats.forEach(function (c) {
           var qty = E.toCount(inputs[c.key].value);
           if (!c.enable.checked || !qty) return;
@@ -352,9 +366,9 @@
             var approx = st.estimated && TOUCHUP_KEYS.indexOf(l.key) !== -1;
             var li = document.createElement('li');
             var left = document.createElement('span');
-            left.textContent = (approx ? '~' : '') + l.qty + ' × ' + l.label;
+            left.textContent = E.RATES[l.key].per === 'flat' ? l.label : (approx ? '~' : '') + l.qty + ' × ' + l.label;
             var right = document.createElement('span');
-            right.textContent = E.formatMoney(l.amount);
+            right.textContent = l.amount ? E.formatMoney(l.amount) : 'Free';
             li.appendChild(left);
             li.appendChild(right);
             linesEl.appendChild(li);
@@ -366,8 +380,10 @@
       }
 
       SCAN_KEYS.forEach(function (k) { inputs[k].addEventListener('input', render); });
+      document.querySelectorAll('input[name=delivery]').forEach(function (r) { r.addEventListener('change', render); });
       resetBtn.addEventListener('click', function () {
         SCAN_KEYS.forEach(function (k) { inputs[k].value = ''; });
+        document.querySelectorAll('input[name=delivery]').forEach(function (cb) { cb.checked = cb.value === 'download'; });
         cats.forEach(function (c) {
           c.enable.checked = false;
           c.radios.all.checked = true;

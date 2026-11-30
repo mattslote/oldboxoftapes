@@ -15,7 +15,10 @@
     crop:        { label: 'Individual photos cropped from album pages', unit: 50, per: 'each' },
     color:       { label: 'Basic color correction',             unit: 50,  per: 'each' },
     ai:          { label: 'AI restoration',                     unit: 100, per: 'each' },
-    manual:      { label: 'Manual restoration',                 unit: 500, per: 'each' }
+    manual:      { label: 'Manual restoration',                 unit: 500, per: 'each' },
+    download:    { label: 'Digital download',                   unit: 0,    per: 'flat' },
+    usb:         { label: 'USB thumb drive delivery',           unit: 3000, per: 'flat' },
+    slideshow:   { label: 'Video slideshow',                    unit: 5000, per: 'flat' }
   };
 
   var ORDER = ['printSmall', 'printLarge', 'slide', 'pageSmall', 'pageLarge', 'crop', 'color', 'ai', 'manual'];
@@ -40,6 +43,9 @@
     return total;
   }
 
+  // Delivery and extras can be combined. Digital download is free; a USB thumb drive and a
+  // video slideshow are flat fees added after the minimum order. They only apply once
+  // something is being scanned. With nothing chosen, delivery defaults to digital download.
   function estimate(input) {
     input = input || {};
     var lines = [];
@@ -52,11 +58,26 @@
       subtotal += amount;
       lines.push({ key: key, label: RATES[key].label, qty: qty, unit: RATES[key].unit, amount: amount });
     }
+    var extrasCost = 0;
+    if (subtotal > 0) {
+      var wantUsb = input.usb === true;
+      var wantShow = input.slideshow === true;
+      var wantDownload = input.download === true || (!wantUsb && !wantShow);
+      var flat = [];
+      if (wantDownload) flat.push('download');
+      if (wantUsb) flat.push('usb');
+      if (wantShow) flat.push('slideshow');
+      flat.forEach(function (key) {
+        extrasCost += RATES[key].unit;
+        lines.push({ key: key, label: RATES[key].label, qty: 1, unit: RATES[key].unit, amount: RATES[key].unit });
+      });
+    }
     var minimumApplied = subtotal > 0 && subtotal < MINIMUM;
-    var total = subtotal === 0 ? 0 : Math.max(subtotal, MINIMUM);
+    var total = subtotal === 0 ? 0 : Math.max(subtotal, MINIMUM) + extrasCost;
     return {
       lines: lines,
       subtotal: subtotal,
+      extrasCost: extrasCost,
       minimumApplied: minimumApplied,
       shortOfMinimum: minimumApplied ? MINIMUM - subtotal : 0,
       total: total
@@ -66,10 +87,11 @@
   function describe(result) {
     var out = [];
     result.lines.forEach(function (l) {
-      out.push('- ' + l.qty + ' × ' + l.label + ' @ ' + formatMoney(l.unit) + ' = ' + formatMoney(l.amount));
+      if (RATES[l.key].per === 'flat') out.push('- ' + l.label + ' = ' + (l.amount ? formatMoney(l.amount) : 'Free'));
+      else out.push('- ' + l.qty + ' × ' + l.label + ' @ ' + formatMoney(l.unit) + ' = ' + formatMoney(l.amount));
     });
     if (result.minimumApplied) {
-      out.push('Subtotal: ' + formatMoney(result.subtotal) + ' (the minimum order is ' + formatMoney(MINIMUM) + ')');
+      out.push('Scanning subtotal: ' + formatMoney(result.subtotal) + ' (the minimum order is ' + formatMoney(MINIMUM) + ')');
     }
     out.push('Estimated total: ' + formatMoney(result.total));
     return out.join('\n');
