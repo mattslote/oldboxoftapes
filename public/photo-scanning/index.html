@@ -189,6 +189,13 @@
     <form id="contact-form" novalidate>
       <label>Name <input type="text" name="name" required autocomplete="name"></label>
       <label>Email <input type="email" name="email" required autocomplete="email"></label>
+      <fieldset class="media-choices contact-pref">
+        <legend>Best way to reach you</legend>
+        <label class="check"><input type="radio" name="contactPref" value="Email" checked> Email</label>
+        <label class="check"><input type="radio" name="contactPref" value="Phone call"> Phone call</label>
+        <label class="check"><input type="radio" name="contactPref" value="Text message"> Text message</label>
+      </fieldset>
+      <label class="phone-field" hidden>Phone <input type="tel" name="phone" autocomplete="tel"></label>
       <fieldset class="media-choices">
         <legend>What would you like digitized?</legend>
         <label class="check"><input type="checkbox" name="media" value="Videotape"> Videotape</label>
@@ -282,6 +289,18 @@
       var dlg = document.getElementById('contact');
       var form = document.getElementById('contact-form');
       var status = form.querySelector('.form-status');
+      var phoneField = form.querySelector('.phone-field');
+      var phoneInput = phoneField.querySelector('input');
+      function syncPref() {
+        var pref = form.querySelector('input[name=contactPref]:checked');
+        var needsPhone = !!pref && pref.value !== 'Email';
+        phoneField.hidden = !needsPhone;
+        phoneInput.required = needsPhone;
+      }
+      form.querySelectorAll('input[name=contactPref]').forEach(function (r) {
+        r.addEventListener('change', syncPref);
+      });
+      form.addEventListener('reset', function () { setTimeout(syncPref, 0); });
 
       function openDlg() {
         if (!dlg.open) dlg.showModal();
@@ -334,6 +353,8 @@
           name: fd.get('name'),
           email: fd.get('email'),
           media: fd.getAll('media'),
+          contactPref: fd.get('contactPref'),
+          phone: fd.get('phone'),
           message: fd.get('message'),
           website: fd.get('website')
         };

@@ -10,6 +10,7 @@ const json = (body, status = 200) =>
 const clean = (v, max = 2000) => String(v ?? '').trim().slice(0, max);
 
 const MEDIA_OPTIONS = ['Videotape', 'Film', 'Slides', 'Negatives', 'Photos', 'Audio cassette', 'DVD', 'CD', 'Something else'];
+const CONTACT_PREFS = ['Email', 'Phone call', 'Text message'];
 
 async function handleContact(request, env) {
   let data;
@@ -33,9 +34,17 @@ async function handleContact(request, env) {
     return json({ error: 'Please include your name, a valid email, and a message.' }, 400);
   }
 
+  const requestedPref = clean(data.contactPref, 20);
+  const contactPref = CONTACT_PREFS.includes(requestedPref) ? requestedPref : 'Email';
+  const phone = clean(data.phone, 40).replace(/[^\d+()\-. ]/g, '').trim();
+  if (contactPref !== 'Email' && phone.replace(/\D/g, '').length < 7) {
+    return json({ error: 'Please include a phone number so we can reach you.' }, 400);
+  }
+
   const lines = [
     `Name: ${name}`,
     `Email: ${email}`,
+    `Preferred contact: ${contactPref}${phone ? ` (${phone})` : ''}`,
     `Media to digitize: ${media.length ? media.join(', ') : '(none selected)'}`,
     '',
     message,

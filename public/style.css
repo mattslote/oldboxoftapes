@@ -132,6 +132,7 @@ form label.check:has(input:checked) { border-color: var(--slate); background: #e
 .form-status.ok { color: #1f6b3a; }
 .form-status.err { color: #a12a1b; }
 .hp { position: absolute; left: -9999px; }
+.phone-field[hidden] { display: none; }
 
 /* Footer */
 .site-footer {
