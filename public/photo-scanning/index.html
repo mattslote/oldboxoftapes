@@ -171,7 +171,7 @@
         <div class="est-card est-summary" aria-live="polite">
           <h3>Your estimate</h3>
           <ul class="est-lines" id="est-lines"></ul>
-          <div class="est-total"><span>Estimated total</span><strong id="est-total">$0.00</strong></div>
+          <p class="est-turn" id="est-min" hidden>A $100 minimum order applies to this estimate.</p>
           <p class="est-turn" id="est-turn" hidden></p>
           <p class="est-note">This is an estimate. We&rsquo;ll confirm the final price once we see what you have. See our <a href="/terms/">terms of service</a>.</p>
           <div class="est-actions">
@@ -278,7 +278,7 @@
       var inputs = {};
       SCAN_KEYS.forEach(function (k) { inputs[k] = document.querySelector('[data-key="' + k + '"]'); });
       var linesEl = document.getElementById('est-lines');
-      var totalEl = document.getElementById('est-total');
+      var minEl = document.getElementById('est-min');
       var turnEl = document.getElementById('est-turn');
       var sendBtn = document.getElementById('est-send');
       var resetBtn = document.getElementById('est-reset');
@@ -424,7 +424,7 @@
         var days = E.turnaround(st.vals);
         turnEl.hidden = !days;
         if (days) turnEl.textContent = 'Estimated turnaround: ' + (days === 1 ? 'next day' : 'about ' + days + ' days');
-        totalEl.textContent = E.formatMoney(r.total);
+        minEl.hidden = !r.minimumApplied;
         sendBtn.disabled = !r.lines.length;
       }
 
