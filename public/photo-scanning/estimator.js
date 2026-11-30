@@ -1,4 +1,4 @@
-/* Photo scanning price estimator.
+/* Cost estimator (photo scanning and tape transfers).
  * Pure pricing logic (no DOM) so it can be tested in Node. All money is in cents. */
 (function (root) {
   'use strict';
@@ -13,6 +13,8 @@
     pageSmall:   { label: 'Album pages, up to 12x12"',          unit: 400, per: 'page' },
     pageLarge:   { label: 'Album pages, over 12x12"',           unit: 600, per: 'page' },
     crop:        { label: 'Individual photos cropped from album pages', unit: 50, per: 'each' },
+    vhs:         { label: 'VHS tapes',                          unit: 3000, per: 'tape' },
+    cassette:    { label: 'Audio cassettes',                    unit: 2500, per: 'tape' },
     archival:    { label: 'High DPI archival scan (2400 dpi)',  unit: 100, per: 'each' },
     color:       { label: 'Basic color correction',             unit: 50,  per: 'each' },
     ai:          { label: 'AI restoration',                     unit: 100, per: 'each' },
@@ -22,7 +24,7 @@
     slideshow:   { label: 'Video slideshow',                    unit: 5000, per: 'flat' }
   };
 
-  var ORDER = ['printSmall', 'printLarge', 'slide', 'pageSmall', 'pageLarge', 'crop', 'archival', 'color', 'ai', 'manual'];
+  var ORDER = ['printSmall', 'printLarge', 'slide', 'pageSmall', 'pageLarge', 'crop', 'vhs', 'cassette', 'archival', 'color', 'ai', 'manual'];
 
   // Everything that can be color corrected: prints, slides/negatives, album pages, and crops.
   var COLOR_ELIGIBLE = ['printSmall', 'printLarge', 'slide', 'pageSmall', 'pageLarge', 'crop'];
@@ -92,7 +94,7 @@
       else out.push('- ' + l.qty + ' × ' + l.label + ' @ ' + formatMoney(l.unit) + ' = ' + formatMoney(l.amount));
     });
     if (result.minimumApplied) {
-      out.push('Scanning subtotal: ' + formatMoney(result.subtotal) + ' (the minimum order is ' + formatMoney(MINIMUM) + ')');
+      out.push('Subtotal: ' + formatMoney(result.subtotal) + ' (the minimum order is ' + formatMoney(MINIMUM) + ')');
     }
     out.push('Estimated total: ' + formatMoney(result.total));
     return out.join('\n');
