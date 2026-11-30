@@ -69,7 +69,8 @@
           <tr class="group"><th colspan="2" scope="colgroup">Tapes &amp; discs</th></tr>
           <tr><th scope="row">VHS tape<span class="note">Any length.</span></th><td>$30.00 each</td></tr>
           <tr><th scope="row">Audio cassette<span class="note">Both sides.</span></th><td>$20.00 each</td></tr>
-          <tr><th scope="row">CD or DVD</th><td>$10.00 each</td></tr>
+          <tr><th scope="row">CD</th><td>$10.00 each</td></tr>
+          <tr><th scope="row">DVD<span class="note">Includes unpacking disc images (ISO files).</span></th><td>$15.00 each</td></tr>
           <tr class="group"><th colspan="2" scope="colgroup">Touch-ups</th></tr>
           <tr><th scope="row">Basic color correction<span class="note">Per page, print, slide or crop. Any size.</span></th><td>$0.50 each</td></tr>
           <tr><th scope="row">AI restoration<span class="note">Automated. Results vary, and there&rsquo;s no guarantee on quality.</span></th><td>$1.00 per photo</td></tr>
@@ -78,6 +79,7 @@
           <tr><th scope="row">Digital download</th><td>Free</td></tr>
           <tr><th scope="row">USB thumb drive</th><td>$30.00</td></tr>
           <tr class="group"><th colspan="2" scope="colgroup">Extras</th></tr>
+          <tr><th scope="row">Rush, next day<span class="note">Any order. Doubles the scanning price.</span></th><td>+100%</td></tr>
           <tr><th scope="row">Video slideshow<span class="note">A slideshow of your photos, made into a video.</span></th><td>$50.00</td></tr>
         </tbody>
       </table>
@@ -143,10 +145,16 @@
               <input id="in-cassette" data-key="cassette" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
             </div>
           </div>
-          <div class="est-cat" data-cat="disc" data-types="">
+          <div class="est-cat" data-cat="cd" data-types="">
             <div class="est-row">
-              <label for="in-disc">CDs &amp; DVDs<span class="hint">$10.00 each</span></label>
-              <input id="in-disc" data-key="disc" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+              <label for="in-cd">CDs<span class="hint">$10.00 each</span></label>
+              <input id="in-cd" data-key="cd" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+            </div>
+          </div>
+          <div class="est-cat" data-cat="dvd" data-types="">
+            <div class="est-row">
+              <label for="in-dvd">DVDs<span class="hint">$15.00 each</span></label>
+              <input id="in-dvd" data-key="dvd" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
             </div>
           </div>
 
@@ -155,6 +163,7 @@
           <div class="est-delivery">
             <label class="est-choice"><input type="checkbox" name="delivery" value="download" checked><span><strong>Digital download</strong><span class="hint">Free</span></span></label>
             <label class="est-choice"><input type="checkbox" name="delivery" value="usb"><span><strong>USB thumb drive</strong><span class="hint">+$30.00</span></span></label>
+            <label class="est-choice"><input type="checkbox" name="delivery" value="rush"><span><strong>Rush, next day</strong><span class="hint">+100% of the scanning total</span></span></label>
             <label class="est-choice"><input type="checkbox" name="delivery" value="slideshow"><span><strong>Video slideshow</strong><span class="hint">+$50.00. Your photos as a video.</span></span></label>
           </div>
         </div>
@@ -256,7 +265,7 @@
       var E = window.ScanEstimator;
 
       /* ---------- Estimator ---------- */
-      var SCAN_KEYS = ['printSmall', 'printLarge', 'slide', 'pageSmall', 'pageLarge', 'crop', 'vhs', 'cassette', 'disc'];
+      var SCAN_KEYS = ['printSmall', 'printLarge', 'slide', 'pageSmall', 'pageLarge', 'crop', 'vhs', 'cassette', 'cd', 'dvd'];
       var TOUCHUPS = {
         archival: { label: 'High DPI archival scan (2400 dpi)', hint: '$1.00 each' },
         color:  { label: 'Basic color correction', hint: '$0.50 each' },
@@ -413,7 +422,7 @@
 
         var days = E.turnaround(st.vals);
         turnEl.hidden = !days;
-        if (days) turnEl.textContent = 'Estimated turnaround: about ' + days + ' days';
+        if (days) turnEl.textContent = 'Estimated turnaround: ' + (days === 1 ? 'next day' : 'about ' + days + ' days');
         totalEl.textContent = E.formatMoney(r.total);
         sendBtn.disabled = !r.lines.length;
       }
@@ -486,14 +495,15 @@
         form.elements.message.value =
           'Here’s the estimate I put together on your website:\n\n' + E.describe(r) +
           (st.estimated ? '\n(My counts for the options above are rough guesses.)' : '') +
-          (E.turnaround(vals) ? '\n(Turnaround shown on the estimate: about ' + E.turnaround(vals) + ' days.)' : '') +
+          (E.turnaround(vals) ? '\n(Turnaround shown on the estimate: ' + (E.turnaround(vals) === 1 ? 'next day' : 'about ' + E.turnaround(vals) + ' days') + '.)' : '') +
           '\n\nA little about what I have: ';
         var want = [];
         if (['printSmall', 'printLarge', 'pageSmall', 'pageLarge', 'crop'].some(function (k) { return E.toCount(vals[k]); })) want.push('Photos');
         if (E.toCount(vals.slide)) want.push('Slides', 'Negatives');
         if (E.toCount(vals.vhs)) want.push('Videotape');
         if (E.toCount(vals.cassette)) want.push('Audio cassette');
-        if (E.toCount(vals.disc)) want.push('DVD', 'CD');
+        if (E.toCount(vals.cd)) want.push('CD');
+        if (E.toCount(vals.dvd)) want.push('DVD');
         form.querySelectorAll('input[name=media]').forEach(function (cb) {
           cb.checked = want.indexOf(cb.value) !== -1;
         });
