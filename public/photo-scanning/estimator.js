@@ -30,8 +30,8 @@
 
   var ORDER = ['printSmall', 'printLarge', 'slide', 'pageSmall', 'pageLarge', 'crop', 'vhs', 'cassette', 'cd', 'dvd', 'archival', 'color', 'ai', 'manual'];
 
-  // Everything that can be color corrected: prints, slides/negatives, album pages, and crops.
-  var COLOR_ELIGIBLE = ['printSmall', 'printLarge', 'slide', 'pageSmall', 'pageLarge', 'crop'];
+  // Everything that can be color corrected: prints, album pages, and crops.
+  var COLOR_ELIGIBLE = ['printSmall', 'printLarge', 'pageSmall', 'pageLarge', 'crop']; // slides already include color correction
 
   function toCount(v) {
     var n = Math.floor(Number(v));
