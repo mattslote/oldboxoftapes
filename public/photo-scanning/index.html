@@ -83,45 +83,41 @@
       <div class="estimator">
         <div class="est-card">
           <h3>What are we scanning?</h3>
-          <div class="est-row">
-            <label for="in-printSmall">Photo prints, up to 5x7<span class="hint">$0.75 each</span></label>
-            <input id="in-printSmall" data-key="printSmall" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+          <div class="est-cat" data-cat="printSmall" data-types="color,ai,manual">
+            <div class="est-row">
+              <label for="in-printSmall">Photo prints, up to 5x7<span class="hint">$0.75 each</span></label>
+              <input id="in-printSmall" data-key="printSmall" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+            </div>
           </div>
-          <div class="est-row">
-            <label for="in-printLarge">Photo prints, over 5x7<span class="hint">$1.25 each</span></label>
-            <input id="in-printLarge" data-key="printLarge" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+          <div class="est-cat" data-cat="printLarge" data-types="color,ai,manual">
+            <div class="est-row">
+              <label for="in-printLarge">Photo prints, over 5x7<span class="hint">$1.25 each</span></label>
+              <input id="in-printLarge" data-key="printLarge" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+            </div>
           </div>
-          <div class="est-row">
-            <label for="in-slide">35mm slides &amp; negatives<span class="hint">$2.00 each</span></label>
-            <input id="in-slide" data-key="slide" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+          <div class="est-cat" data-cat="slide" data-types="color,ai,manual">
+            <div class="est-row">
+              <label for="in-slide">35mm slides &amp; negatives<span class="hint">$2.00 each</span></label>
+              <input id="in-slide" data-key="slide" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+            </div>
           </div>
-          <div class="est-row">
-            <label for="in-pageSmall">Album pages, up to 12x12&quot;<span class="hint">$4.00 per page, captions included</span></label>
-            <input id="in-pageSmall" data-key="pageSmall" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+          <div class="est-cat" data-cat="pageSmall" data-types="color">
+            <div class="est-row">
+              <label for="in-pageSmall">Album pages, up to 12x12&quot;<span class="hint">$4.00 per page, captions included</span></label>
+              <input id="in-pageSmall" data-key="pageSmall" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+            </div>
           </div>
-          <div class="est-row">
-            <label for="in-pageLarge">Album pages, over 12x12&quot;<span class="hint">$6.00 per page</span></label>
-            <input id="in-pageLarge" data-key="pageLarge" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+          <div class="est-cat" data-cat="pageLarge" data-types="color">
+            <div class="est-row">
+              <label for="in-pageLarge">Album pages, over 12x12&quot;<span class="hint">$6.00 per page</span></label>
+              <input id="in-pageLarge" data-key="pageLarge" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+            </div>
           </div>
-          <div class="est-row">
-            <label for="in-crop">Individual photos from album pages<span class="hint">+$0.50 each. Optional. Without it you get the full page scan.</span></label>
-            <input id="in-crop" data-key="crop" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
-          </div>
-
-          <h3 class="est-subhead">Touch-ups</h3>
-          <div class="est-row">
-            <label for="in-color">Basic color correction<span class="hint">$0.50 per item, any size</span>
-              <button type="button" class="link-btn" id="color-all">Correct everything (0 items)</button>
-            </label>
-            <input id="in-color" data-key="color" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
-          </div>
-          <div class="est-row">
-            <label for="in-ai">AI restoration<span class="hint">$1.00 per photo. Results vary, no guarantee.</span></label>
-            <input id="in-ai" data-key="ai" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
-          </div>
-          <div class="est-row">
-            <label for="in-manual">Manual restoration<span class="hint">$5.00 per photo</span></label>
-            <input id="in-manual" data-key="manual" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+          <div class="est-cat" data-cat="crop" data-types="color,ai,manual">
+            <div class="est-row">
+              <label for="in-crop">Individual photos from album pages<span class="hint">+$0.50 each. Optional. Without it you get the full page scan.</span></label>
+              <input id="in-crop" data-key="crop" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+            </div>
           </div>
         </div>
 
@@ -221,27 +217,123 @@
       var E = window.ScanEstimator;
 
       /* ---------- Estimator ---------- */
+      var SCAN_KEYS = ['printSmall', 'printLarge', 'slide', 'pageSmall', 'pageLarge', 'crop'];
+      var TOUCHUPS = {
+        color:  { label: 'Basic color correction', hint: '$0.50 each' },
+        ai:     { label: 'AI restoration', hint: '$1.00 each. Results vary, no guarantee.' },
+        manual: { label: 'Manual restoration', hint: '$5.00 each' }
+      };
+      var TOUCHUP_KEYS = Object.keys(TOUCHUPS);
+
       var inputs = {};
-      document.querySelectorAll('[data-key]').forEach(function (el) { inputs[el.getAttribute('data-key')] = el; });
+      SCAN_KEYS.forEach(function (k) { inputs[k] = document.querySelector('[data-key="' + k + '"]'); });
       var linesEl = document.getElementById('est-lines');
       var totalEl = document.getElementById('est-total');
       var sendBtn = document.getElementById('est-send');
       var resetBtn = document.getElementById('est-reset');
-      var allBtn = document.getElementById('color-all');
 
-      function values() {
-        var v = {};
-        Object.keys(inputs).forEach(function (k) { v[k] = inputs[k].value; });
-        return v;
+      function make(tag, cls, text) {
+        var n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text) n.textContent = text;
+        return n;
+      }
+      function field(type) {
+        var i = document.createElement('input');
+        i.type = type;
+        return i;
+      }
+
+      // Under each category: "Add touch-ups" > all or some > which touch-ups (> about how many)
+      var cats = [];
+      document.querySelectorAll('.est-cat').forEach(function (catEl) {
+        var key = catEl.getAttribute('data-cat');
+        var allowed = catEl.getAttribute('data-types').split(',');
+
+        var tu = make('div', 'tu');
+        var toggle = make('label', 'tu-toggle');
+        var enable = field('checkbox');
+        toggle.appendChild(enable);
+        toggle.appendChild(document.createTextNode(' Add touch-ups'));
+
+        var panel = make('div', 'tu-panel');
+        panel.hidden = true;
+
+        var scope = make('div', 'tu-scope');
+        var radios = {};
+        [['all', 'All of them'], ['some', 'Only some']].forEach(function (o) {
+          var lab = make('label');
+          var r = field('radio');
+          r.name = 'scope-' + key;
+          r.value = o[0];
+          if (o[0] === 'all') r.checked = true;
+          lab.appendChild(r);
+          lab.appendChild(document.createTextNode(' ' + o[1]));
+          scope.appendChild(lab);
+          radios[o[0]] = r;
+        });
+        panel.appendChild(scope);
+
+        var types = {};
+        allowed.forEach(function (t) {
+          var row = make('div', 'tu-type');
+          var lab = make('label', 'tu-type-label');
+          var box = field('checkbox');
+          lab.appendChild(box);
+          lab.appendChild(document.createTextNode(' ' + TOUCHUPS[t].label));
+          lab.appendChild(make('span', 'hint', TOUCHUPS[t].hint));
+          var countWrap = make('label', 'tu-count');
+          countWrap.hidden = true;
+          countWrap.appendChild(document.createTextNode('About how many '));
+          var count = field('number');
+          count.min = '0'; count.step = '1'; count.placeholder = '0';
+          count.setAttribute('inputmode', 'numeric');
+          countWrap.appendChild(count);
+          row.appendChild(lab);
+          row.appendChild(countWrap);
+          panel.appendChild(row);
+          types[t] = { box: box, count: count, countWrap: countWrap };
+        });
+
+        tu.appendChild(toggle);
+        tu.appendChild(panel);
+        catEl.appendChild(tu);
+        cats.push({ key: key, allowed: allowed, enable: enable, panel: panel, radios: radios, types: types });
+        tu.addEventListener('change', render);
+        tu.addEventListener('input', render);
+      });
+
+      // Scan counts plus touch-up totals across all categories.
+      function state() {
+        var vals = { color: 0, ai: 0, manual: 0 };
+        var estimated = false;
+        SCAN_KEYS.forEach(function (k) { vals[k] = inputs[k].value; });
+        cats.forEach(function (c) {
+          var qty = E.toCount(inputs[c.key].value);
+          if (!c.enable.checked || !qty) return;
+          var some = c.radios.some.checked;
+          c.allowed.forEach(function (t) {
+            if (!c.types[t].box.checked) return;
+            var n = some ? Math.min(E.toCount(c.types[t].count.value), qty) : qty;
+            if (some) estimated = true;
+            vals[t] += n;
+          });
+        });
+        return { vals: vals, estimated: estimated };
+      }
+
+      function syncCat(c) {
+        c.panel.hidden = !c.enable.checked;
+        var some = c.radios.some.checked;
+        c.allowed.forEach(function (t) {
+          c.types[t].countWrap.hidden = !(some && c.types[t].box.checked);
+        });
       }
 
       function render() {
-        var vals = values();
-        var r = E.estimate(vals);
-        var eligible = E.colorEligibleCount(vals);
-
-        allBtn.textContent = 'Correct everything (' + eligible + ' item' + (eligible === 1 ? '' : 's') + ')';
-        allBtn.disabled = eligible === 0;
+        cats.forEach(syncCat);
+        var st = state();
+        var r = E.estimate(st.vals);
 
         linesEl.textContent = '';
         if (!r.lines.length) {
@@ -251,9 +343,10 @@
           linesEl.appendChild(empty);
         } else {
           r.lines.forEach(function (l) {
+            var approx = st.estimated && TOUCHUP_KEYS.indexOf(l.key) !== -1;
             var li = document.createElement('li');
             var left = document.createElement('span');
-            left.textContent = l.qty + ' × ' + l.label;
+            left.textContent = (approx ? '~' : '') + l.qty + ' × ' + l.label;
             var right = document.createElement('span');
             right.textContent = E.formatMoney(l.amount);
             li.appendChild(left);
@@ -266,15 +359,17 @@
         sendBtn.disabled = !r.lines.length;
       }
 
-      Object.keys(inputs).forEach(function (k) {
-        inputs[k].addEventListener('input', render);
-      });
-      allBtn.addEventListener('click', function () {
-        inputs.color.value = E.colorEligibleCount(values()) || '';
-        render();
-      });
+      SCAN_KEYS.forEach(function (k) { inputs[k].addEventListener('input', render); });
       resetBtn.addEventListener('click', function () {
-        Object.keys(inputs).forEach(function (k) { inputs[k].value = ''; });
+        SCAN_KEYS.forEach(function (k) { inputs[k].value = ''; });
+        cats.forEach(function (c) {
+          c.enable.checked = false;
+          c.radios.all.checked = true;
+          c.allowed.forEach(function (t) {
+            c.types[t].box.checked = false;
+            c.types[t].count.value = '';
+          });
+        });
         render();
       });
       render();
@@ -323,11 +418,14 @@
 
       // "Send us this estimate": open the contact form with the estimate filled in
       sendBtn.addEventListener('click', function () {
-        var vals = values();
+        var st = state();
+        var vals = st.vals;
         var r = E.estimate(vals);
         if (!r.lines.length) return;
         form.elements.message.value =
-          'Here’s the estimate I put together on your website:\n\n' + E.describe(r) + '\n\nA little about what I have: ';
+          'Here’s the estimate I put together on your website:\n\n' + E.describe(r) +
+          (st.estimated ? '\n(My touch-up counts are rough guesses.)' : '') +
+          '\n\nA little about what I have: ';
         var want = ['Photos'];
         if (E.toCount(vals.slide)) want.push('Slides', 'Negatives');
         form.querySelectorAll('input[name=media]').forEach(function (cb) {

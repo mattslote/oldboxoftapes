@@ -188,17 +188,29 @@ form label.check:has(input:checked) { border-color: var(--slate); background: #e
 .estimator { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.75rem; margin: 2rem auto 0; text-align: left; align-items: start; }
 .est-card { background: #fff; border-radius: 20px; padding: 1.75rem 2rem 2rem; box-shadow: 0 10px 30px rgba(0, 0, 0, .15); }
 .est-card h3 { font-family: var(--serif); font-weight: 700; font-size: 1.2rem; margin: 0 0 .75rem; }
-.est-card h3.est-subhead { margin-top: 1.75rem; }
 .est-row { display: grid; grid-template-columns: 1fr 6.5rem; gap: 1rem; align-items: start; padding: .7rem 0; border-bottom: 1px solid #e4e6e4; }
 .est-row:last-child { border-bottom: 0; }
 .est-row label { font-weight: 600; }
+.est-cat { border-bottom: 1px solid #e4e6e4; padding-bottom: .6rem; }
+.est-cat:last-child { border-bottom: 0; padding-bottom: 0; }
+.est-cat .est-row { border-bottom: 0; padding-bottom: .4rem; }
+.tu { margin: 0 0 .2rem; }
+.tu-toggle { display: inline-flex; align-items: center; gap: .4rem; font-size: .85rem; cursor: pointer; color: #333; }
+.tu-toggle input, .tu-panel input[type=checkbox], .tu-panel input[type=radio] { width: 1.05rem; height: 1.05rem; margin: 0; accent-color: var(--slate); }
+.tu-panel { margin: .5rem 0 .2rem .4rem; padding: .7rem .9rem; border-left: 3px solid var(--sky); background: #f4f8f8; font-size: .9rem; }
+.tu-panel[hidden], .tu-count[hidden] { display: none; }
+.tu-scope { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin-bottom: .5rem; font-weight: 600; }
+.tu-scope label, .tu-type-label, .tu-count { display: inline-flex; align-items: baseline; gap: .4rem; cursor: pointer; font-weight: inherit; }
+.tu-type { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .35rem 1rem; padding: .35rem 0; }
+.tu-type-label { font-weight: 400; flex-wrap: wrap; }
+.tu-type-label .hint { margin: 0; }
+.tu-count { font-size: .85rem; font-weight: 400; align-items: center; }
+.tu-count input { width: 5rem; padding: .4rem; font: inherit; font-size: .9rem; text-align: right; border: 1px solid #b9bdb9; background: #fff; border-radius: 0; }
 .est-row .hint { display: block; font-weight: 400; font-size: .8rem; color: #555; margin-top: .1rem; }
 .est-row input {
   width: 100%; padding: .6rem; font: inherit; font-size: 1rem; text-align: right;
   background: #fff; border: 1px solid #b9bdb9; border-radius: 0;
 }
-.link-btn { margin: .35rem 0 0; padding: 0; border: 0; background: none; font: inherit; font-size: .8rem; font-weight: 400; color: var(--blue); text-decoration: underline; cursor: pointer; }
-.link-btn:disabled { color: #8a8f8a; cursor: default; text-decoration: none; }
 
 .est-summary { position: sticky; top: 1rem; }
 .est-lines { list-style: none; margin: 0 0 1rem; padding: 0; font-size: .92rem; }
